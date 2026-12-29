@@ -175,6 +175,7 @@ dialog .btn{min-height:52px;color:#fff}#ad #adno{background:none;text-decoration
 {
 /* Telefon uygulamasında (Capacitor) çalışıyorsak APP doludur; tarayıcıda null */
 const APP=window.Capacitor?.isNativePlatform?.()?window.Capacitor:null;
+const BEDAVA=!!APP||!!window.ILMEK_YAYIN; /* yayınlanan sürümde reklam yok, devam hakkı bedava */
 const titre=style=>{try{APP?.nativePromise('Haptics','impact',{style}).catch(()=>{})}catch{}};
 const $=i=>document.getElementById(i),N=8,KEY='adil-blok-1';
 /* ---------- Parçalar: "satır/satır", sondaki sayı renk ---------- */
@@ -513,7 +514,7 @@ function choose(i){if(S.h[i]==null||isOver())return;sel=sel===i?null:i;if(sel!==
    Gerçek reklam eklenecek TEK yer showAd(). true dönerse ödül verilir.
    Buraya telefon modeli, puan ya da oyuncuya göre koşul eklenmez. */
 function showAd(){
-  if(APP)return Promise.resolve(true); /* ilk uygulama sürümünde reklam yok: devam hakkı bedava */
+  if(BEDAVA)return Promise.resolve(true);
   return new Promise(done=>{
   const d=$('ad'),end=Date.now()+5000;let ok=false;
   const tick=()=>{const n=Math.max(0,Math.ceil((end-Date.now())/1000));$('adsec').textContent=n||'Bitti';$('adok').disabled=n>0;if(!n)clearInterval(t)};
@@ -627,8 +628,8 @@ function home(on){
 $('gohome').onclick=()=>{home(true);$('play').focus({preventScroll:true})};$('play').onclick=()=>{home(false);beep(523,784)};
 
 /* Uygulama: geri tuşu önce açık pencereyi, sonra oyunu kapatır; ana ekrandaysa uygulamadan çıkar */
+if(BEDAVA){yaz($('cont'),'BİR KEZ|DEVAM ET');$('nasil').textContent='tahtayı ücretsiz temizleyerek'}
 if(APP){
-  yaz($('cont'),'BİR KEZ|DEVAM ET');$('nasil').textContent='tahtayı ücretsiz temizleyerek';
   try{APP.addListener('App','backButton',()=>{if($('dlg').open)$('dlg').close();else if($('home').hidden)$('gohome').click();else APP.nativePromise('App','exitApp',{})})}catch{}
 }
 
