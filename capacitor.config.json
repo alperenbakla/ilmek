@@ -1,0 +1,10 @@
+{
+  "appId": "com.ilmek.oyun",
+  "appName": "İlmek",
+  "webDir": "www",
+  "backgroundColor": "#1d3461",
+  "zoomEnabled": false,
+  "plugins": {
+    "SystemBars": { "style": "DARK", "insetsHandling": "native", "initialViewportFitValueHint": "cover" }
+  }
+}
