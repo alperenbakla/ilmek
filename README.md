@@ -4,7 +4,7 @@ Anadolu motifli blok bulmaca. Oyunun tamamı tek dosyada: `index.html`. Tarayıc
 
 Oyna: https://alperenbakla.github.io/ilmek/
 
-`web/`: internet sürümünün simgeleri ve ana ekran bilgileri.
+`web/`: internet sürümünün simgeleri, ana ekran bilgileri ve internetsiz açılma (`cevrimdisi.js`).
 
 ## Android deneme paketi
 
