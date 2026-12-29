@@ -85,7 +85,7 @@ h1.logo{flex:none;width:122px}.mid h2.logo{width:min(310px,72vw,62dvh);margin:0 
 @media(min-width:560px) and (max-height:520px){h1.logo{width:122px}.mid h2.logo{width:min(250px,56dvh);margin-bottom:2px}}
 /* simge düğmeleri */
 .ico{flex:none;width:48px;min-height:46px;padding:0;display:grid;place-items:center}.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-[data-snd=off] #snd .on,[data-snd=on] #snd .off,[data-mus=on] #mus .off,[data-all=off] :is(#all,#all2) .on,[data-all=on] :is(#all,#all2) .off{display:none}
+[data-snd=off] [data-ses=snd] .on,[data-snd=on] [data-ses=snd] .off,[data-mus=on] [data-ses=mus] .off{display:none}
 .pair{display:flex;gap:10px;flex:none}
 @media(min-width:660px) and (max-height:860px),(min-width:1000px),(min-width:560px) and (max-height:520px){.pair .ico{flex:1}}
 @media(max-width:359px){.acts,.pair{gap:7px}.acts .btn{font-size:15px;padding-inline:6px}.acts .ico{width:44px;padding:0}}
@@ -148,9 +148,9 @@ dialog .btn{min-height:52px;color:#fff}#ad #adno{background:none;text-decoration
 <div class="frame"><div id="board" role="img" aria-label="8 x 8 oyun tahtası"></div><div id="fx" aria-hidden="true"></div><div id="say" role="status"></div><div id="kombo" hidden><span id="kx"></span><span id="kh" role="img"><i></i><i></i><i></i></span></div>
 <div id="over" hidden><h2 data-y="YER KALMADI" data-k="3"></h2><p id="end"></p><button class="btn" id="cont" data-y="REKLAM İZLE|DEVAM ET"></button><button class="btn hot" id="again" data-y="YENİDEN OYNA"></button></div></div>
 <div id="tray"></div>
-<div class="acts"><button class="btn" id="undo"></button><button class="btn" id="new" data-y="YENİ|OYUN"></button><div class="pair"><button class="btn ico" id="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button><button class="btn ico" id="gohome" aria-label="Ana ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4L20.500 11.500M6 9.800V20H18V9.800M10 20V14.500H14V20"/></svg></button></div></div>
+<div class="acts"><button class="btn" id="undo"></button><button class="btn" id="new" data-y="YENİ|OYUN"></button><div class="pair"><button class="btn ico" data-ses="mus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5H19V16"/><path d="M4 16H9V20H4ZM14 14H19V18H14ZM9 5H19V8H9Z" fill="currentColor"/><path class="off" d="M3 3L21 21" stroke="#a3271f" stroke-width="3.5"/></svg></button><button class="btn ico" data-ses="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button><button class="btn ico" id="gohome" aria-label="Ana ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4L20.500 11.500M6 9.800V20H18V9.800M10 20V14.500H14V20"/></svg></button></div></div>
 </main>
-<section id="home" aria-label="Ana ekran"><div class="mid"><div class="nis"><i class="yildiz" aria-hidden="true"></i><h2 class="logo" aria-label="İlmek"></h2><p id="hbest"></p><button class="btn" id="play"></button><div class="row"><button class="btn" id="info" data-y="KURALLAR"></button><button class="btn ico" id="all2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div></div></div></section>
+<section id="home" aria-label="Ana ekran"><div class="mid"><div class="nis"><i class="yildiz" aria-hidden="true"></i><h2 class="logo" aria-label="İlmek"></h2><p id="hbest"></p><button class="btn" id="play"></button><div class="row"><button class="btn" id="info" data-y="KURALLAR"></button><button class="btn ico" data-ses="mus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5H19V16"/><path d="M4 16H9V20H4ZM14 14H19V18H14ZM9 5H19V8H9Z" fill="currentColor"/><path class="off" d="M3 3L21 21" stroke="#a3271f" stroke-width="3.5"/></svg></button><button class="btn ico" data-ses="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div></div></div></section>
 <dialog id="dlg">
 <h2 data-y="NASIL OYNANIR" data-k="3"></h2>
 <p>Parçaları tahtaya sürükle. Dolan satır ve sütunlar temizlenir. Eldeki parçaların hiçbiri sığmazsa oyun biter.</p>
@@ -162,7 +162,7 @@ dialog .btn{min-height:52px;color:#fff}#ad #adno{background:none;text-decoration
 <ul><li>Zorla çıkan reklam yok. Satın alma yok.</li><li>Yalnızca takıldığında ve sen istersen, <span id="nasil">bir reklam izleyip tahtayı temizleyerek</span> devam edebilirsin. Hak herkese aynı: oyun başına 1. Puanın kalır, eldeki parçalar değişmez.</li><li>Telefonunun modeline veya fiyatına bakılmaz; oyun kimseye farklı davranmaz.</li><li>Parçalar karıştırılmış bir torbadan çekilir. Kareler ve dikdörtgenler boldur; tek kare, S, T ve büyük köşe hiç gelmez.</li><li>Yeni üçlü verilirken torbanın üstündeki 8 parçaya bakılır: üçü de sığsın, mümkünse biri hemen çizgi yapsın. Bu yardım herkese aynıdır, puanına bakmaz ve seni zorlamak için kullanılmaz.</li><li>Hamleden sonra 5 saniye içinde geri alabilirsin, süre dolunca hamle kesinleşir. Oyun başına yalnızca 1 hak var, hak ve süre herkes için aynı. Geri alıp aynı hamleyi yaparsan aynı parçalar gelir.</li></ul>
 <h3 data-y="TORBADA KALANLAR"></h3>
 <p><b id="left"></b> parça. Sayılar her şekilden kaç tane kaldığını gösterir, soluk olanlar bitti.</p><div id="bag"></div>
-<h3 data-y="SES"></h3><div class="sesler"><button class="btn ico" id="mus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5H19V16"/><path d="M4 16H9V20H4ZM14 14H19V18H14ZM9 5H19V8H9Z" fill="currentColor"/><path class="off" d="M3 3L21 21" stroke="#a3271f" stroke-width="3.5"/></svg></button><span>Müzik</span><button class="btn ico" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button><span>Efektler</span></div>
+<h3 data-y="SES"></h3><div class="sesler"><button class="btn ico" data-ses="mus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5H19V16"/><path d="M4 16H9V20H4ZM14 14H19V18H14ZM9 5H19V8H9Z" fill="currentColor"/><path class="off" d="M3 3L21 21" stroke="#a3271f" stroke-width="3.5"/></svg></button><span>Müzik</span><button class="btn ico" data-ses="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button><span>Blok sesleri</span></div>
 <button class="btn" id="close" data-y="KAPAT"></button>
 </dialog>
 <dialog id="ad">
@@ -612,12 +612,12 @@ $('new').onclick=()=>{if(armed||S.score===0||isOver()){disarm();restart()}else{y
 $('info').onclick=()=>{$('left').textContent=S.bag.length;$('bag').innerHTML=SHAPES.map((p,i)=>{if(!ADET[i])return'';const n=S.bag.filter(v=>v===i).length;return`<div class="${n?'':'out'}">${piece(p,11,1)}<small>${n}</small></div>`}).join('');$('dlg').showModal();$('dlg').scrollTop=0};
 $('close').onclick=()=>$('dlg').close();
 /* Ses: tek dokunuş, seçim hatırlanır. Kapalıyken ses sistemi de durur ki arkadaki müziğe karışmasın. */
-const sounds=()=>{const D=document.documentElement.dataset;D.snd=S.snd?'on':'off';D.mus=S.mus?'on':'off';D.all=S.snd||S.mus?'on':'off';
-  $('snd').setAttribute('aria-label',S.snd?'Efektleri kapat':'Efektleri aç');$('mus').setAttribute('aria-label',S.mus?'Müziği kapat':'Müziği aç');for(const i of['all','all2'])$(i).setAttribute('aria-label',S.snd||S.mus?'Tüm sesi kapat':'Sesi aç')};
+/* müzik ve blok sesleri her yerde ayrı düğmeyle açılıp kapanır */
+const sesB=document.querySelectorAll('[data-ses]');
+const sounds=()=>{const D=document.documentElement.dataset;D.snd=S.snd?'on':'off';D.mus=S.mus?'on':'off';
+  for(const e of sesB)e.setAttribute('aria-label',e.dataset.ses==='mus'?S.mus?'Müziği kapat':'Müziği aç':S.snd?'Blok seslerini kapat':'Blok seslerini aç')};
 const ses=(snd,mus)=>{const ac0=snd&&!S.snd;S.snd=snd;S.mus=mus;save();sounds();muzik();if(ac0)beep(523,784);else if(!snd&&!mus&&!mz)setTimeout(()=>{if(!S.snd&&!S.mus)ac?.suspend()},300)};
-$('snd').onclick=()=>ses(!S.snd,S.mus);$('mus').onclick=()=>ses(S.snd,!S.mus);
-/* ana ekran ve oyundaki düğme ikisini birden susturur, açınca son tercihe döner */
-let son=null;$('all').onclick=$('all2').onclick=()=>{if(S.snd||S.mus){son=[S.snd,S.mus];ses(false,false)}else ses(...(son||[true,true]))};
+for(const e of sesB)e.onclick=()=>e.dataset.ses==='mus'?ses(S.snd,!S.mus):ses(!S.snd,S.mus);
 /* Ana ekran */
 function home(on){
   $('home').hidden=!on;document.querySelector('main').inert=on;if(!on)return;
